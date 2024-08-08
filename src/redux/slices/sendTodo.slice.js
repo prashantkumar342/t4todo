@@ -25,7 +25,6 @@ const sendTodoSlice = createSlice({
         state.isLoading = true
       })
       .addCase(saveTodo.fulfilled, (state, action) => {
-        console.log('data sent')
         state.isLoading = false
         state.resStatus = action.payload
       })
