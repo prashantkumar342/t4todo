@@ -8,10 +8,11 @@ export const fetchTodo = createAsyncThunk("fetchTodo", async () => {
     },
   })
   return { todoData: await response.json(), statusCode: await response.status }
+
 })
 
 const fetchTodoSlice = createSlice({
-  name: 'loginSlice',
+  name: 'todoSlice',
   initialState: {
     isLoading: false,
     resStatus: null,
@@ -27,7 +28,6 @@ const fetchTodoSlice = createSlice({
         state.isLoading = false
         state.resStatus = action.payload.statusCode
         state.data = action.payload.todoData
-        // console.log(action.payload.todoData)
       })
       .addCase(fetchTodo.rejected, (state) => {
         state.isLoading = false
